@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Skyline PC Supply - Product Catalog</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#050913}
+a{color:#22d3ee;text-decoration:none}a:hover{color:#67e8f9}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px;box-sizing:border-box}
+.logo{height:46px;width:auto;display:block;mix-blend-mode:screen}
+.nav a{color:#d6deee;font-weight:500;font-size:15px;padding:12px 0}
+.nav a:hover{color:#22d3ee}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:10px;font-weight:600;font-size:15px;box-sizing:border-box;border:1.5px solid transparent}
+.btn-p{background:#1667d9;color:#ffffff}.btn-p:hover{background:#1259bd;color:#ffffff}
+.btn-o{border-color:#22d3ee;color:#eef3fc}.btn-o:hover{background:rgba(34,211,238,.12);color:#ffffff}
+.prod:hover{border-color:#2f6fd6}
+.chk{display:flex;align-items:center;gap:10px;min-height:36px;font-size:15px;color:#d6deee;cursor:pointer}
+.chk input{width:18px;height:18px;accent-color:#1667d9;margin:0}
+.cat{display:block;padding:8px 0;font-size:15px;color:#c9d5ea}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #050913; color: #eef3fc; font-family: Inter, system-ui, sans-serif">
+
+<header style="background: #060b17; border-bottom: 1px solid #1c2d4f">
+<div class="wrap" style="display: flex; align-items: center; gap: 32px; flex-wrap: wrap; min-height: 76px">
+<a href="Main.dc.html" aria-label="Skyline PC Supply home"><img class="logo" src="images/logo.png" alt="Skyline PC Supply"></a>
+<nav class="nav" aria-label="Main" style="display: flex; gap: 28px; flex-wrap: wrap; flex: 1 1 auto">
+<a href="Main.dc.html">Home</a>
+<a href="Catalog.dc.html" style="color: #22d3ee">Shop</a>
+<a href="Builder.dc.html">PC Builder</a>
+<a href="Main.dc.html#contact">Contact</a>
+</nav>
+<div style="display: flex; align-items: center; gap: 16px">
+<a href="Login.dc.html" style="color: #d6deee; font-weight: 500; font-size: 15px; padding: 12px 4px">Sign in</a>
+<a href="Cart.dc.html" class="btn btn-o" aria-label="Cart, 3 items" style="min-height: 44px; padding: 0 14px">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"></circle><circle cx="18" cy="20" r="1.4"></circle><path d="M2.5 3h2.6l2.4 11.2a1.6 1.6 0 0 0 1.6 1.3h8.6a1.6 1.6 0 0 0 1.5-1.2L21 7H6.1"></path></svg>
+<span>Cart</span>
+<span style="background: #22d3ee; color: #04111c; border-radius: 10px; font-size: 12px; font-weight: 700; padding: 1px 7px">3</span>
+</a>
+</div>
+</div>
+</header>
+
+<main class="wrap" style="padding-top: 32px; padding-bottom: 72px">
+<nav aria-label="Breadcrumb" style="font-size: 14px; color: #a3b3cc; margin-bottom: 10px"><a href="Main.dc.html">Home</a> › <a href="Catalog.dc.html">PC Parts</a> › Graphics Cards</nav>
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 28px">
+<h1 style="margin: 0; font-family: 'Exo 2', Inter, sans-serif; font-size: 40px">Graphics Cards</h1>
+<div style="display: flex; align-items: center; gap: 10px">
+<label for="sort" style="color: #a3b3cc; font-size: 14px">Sort by</label>
+<select id="sort" style="min-height: 44px; background: #0b1529; color: #eef3fc; border: 1px solid #2a3f66; border-radius: 10px; padding: 0 12px; font: inherit; font-size: 15px">
+<option>Price: low to high</option>
+<option>Price: high to low</option>
+<option>Newest</option>
+</select>
+</div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start">
+<aside aria-label="Filters" style="flex: 1 1 220px; max-width: 280px; background: #0b1529; border: 1px solid #1c2d4f; border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 22px; box-sizing: border-box">
+<div>
+<h2 style="margin: 0 0 8px; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: #a3b3cc">Category</h2>
+<a class="cat" href="Catalog.dc.html">Pre-Built Computers</a>
+<a class="cat" href="Catalog.dc.html">Laptops</a>
+<a class="cat" href="Catalog.dc.html" style="color: #22d3ee; font-weight: 600">PC Parts</a>
+<a class="cat" href="Catalog.dc.html">Peripherals</a>
+</div>
+<fieldset style="border: 0; margin: 0; padding: 0">
+<legend style="margin: 0 0 8px; padding: 0; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: #a3b3cc; font-weight: 700">Brand</legend>
+<sc-for list="{{brands}}" as="b" hint-placeholder-count="4">
+<label class="chk"><input type="checkbox" checked="{{b.on}}" onChange="{{b.toggle}}"><span>{{b.name}}</span></label>
+</sc-for>
+</fieldset>
+<div>
+<h2 style="margin: 0 0 8px; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: #a3b3cc">Price</h2>
+<div style="display: flex; gap: 10px; align-items: center">
+<label style="flex: 1"><span style="display: block; font-size: 13px; color: #a3b3cc; margin-bottom: 4px">Min</span><input value="$250" style="width: 100%; box-sizing: border-box; min-height: 40px; background: #050913; color: #eef3fc; border: 1px solid #2a3f66; border-radius: 8px; padding: 0 10px; font: inherit; font-size: 14px"></label>
+<label style="flex: 1"><span style="display: block; font-size: 13px; color: #a3b3cc; margin-bottom: 4px">Max</span><input value="$1,000" style="width: 100%; box-sizing: border-box; min-height: 40px; background: #050913; color: #eef3fc; border: 1px solid #2a3f66; border-radius: 8px; padding: 0 10px; font: inherit; font-size: 14px"></label>
+</div>
+</div>
+<label class="chk"><input type="checkbox" checked="{{inStockOnly}}" onChange="{{toggleStock}}"><span>In stock only</span></label>
+</aside>
+
+<section aria-label="Products" style="flex: 999 1 560px; min-width: 0">
+<p style="margin: 0 0 14px; color: #a3b3cc; font-size: 14px">{{countLabel}}</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px">
+<sc-for list="{{shown}}" as="p" hint-placeholder-count="6">
+<article class="prod" style="background: #0b1529; border: 1px solid #1c2d4f; border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+<a href="Product.dc.html" style="display: block; background: #050913; border-radius: 10px; padding: 10px"><img src="images/gpu.png" alt="{{p.name}}" style="width: 100%; height: 130px; object-fit: contain; display: block"></a>
+<span style="color: #22d3ee; font-size: 12px; font-weight: 700; letter-spacing: 0.08em">{{p.brandUpper}}</span>
+<a href="Product.dc.html" style="color: #eef3fc; font-size: 17px; font-weight: 600">{{p.name}}</a>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px">
+<span style="font-family: 'Exo 2', Inter, sans-serif; font-size: 24px; font-weight: 700">{{p.price}}</span>
+<span style="font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; color: {{p.stockColor}}; background: {{p.stockBg}}">{{p.stockLabel}}</span>
+</div>
+<sc-if value="{{p.available}}" hint-placeholder-val="{{ true }}">
+<a href="Cart.dc.html" class="btn btn-p" style="width: 100%">Add to Cart</a>
+</sc-if>
+<sc-if value="{{p.soldOut}}" hint-placeholder-val="{{ false }}">
+<span class="btn" style="width: 100%; background: #16223a; color: #a3b3cc">Out of stock</span>
+</sc-if>
+</article>
+</sc-for>
+</div>
+</section>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1320}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { off: {}, inStockOnly: false };
+  }
+  renderVals() {
+    const products = [
+      { brand: 'ASUS', name: 'TUF RTX 4070 Super', price: '$599.99', stock: 14 },
+      { brand: 'MSI', name: 'Ventus 2X RTX 4060 Ti', price: '$389.99', stock: 9 },
+      { brand: 'Sapphire', name: 'Pulse RX 7800 XT', price: '$499.99', stock: 3 },
+      { brand: 'Gigabyte', name: 'Eagle RTX 4060', price: '$299.99', stock: 22 },
+      { brand: 'ASUS', name: 'Dual RX 7600', price: '$259.99', stock: 0 },
+      { brand: 'MSI', name: 'Gaming X RTX 4080 Super', price: '$999.99', stock: 5 }
+    ];
+    const off = this.state.off;
+    const brandNames = ['ASUS', 'MSI', 'Sapphire', 'Gigabyte'];
+    const brands = brandNames.map((name) => ({
+      name,
+      on: !off[name],
+      toggle: () => this.setState({ off: { ...off, [name]: !off[name] } })
+    }));
+    const shown = products
+      .filter((p) => !off[p.brand])
+      .filter((p) => !this.state.inStockOnly || p.stock > 0)
+      .map((p) => {
+        const low = p.stock > 0 && p.stock <= 3;
+        return {
+          ...p,
+          brandUpper: p.brand.toUpperCase(),
+          available: p.stock > 0,
+          soldOut: p.stock === 0,
+          stockLabel: p.stock === 0 ? 'Out of stock' : (low ? 'Low stock · ' + p.stock : 'In stock · ' + p.stock),
+          stockColor: p.stock === 0 ? '#fca5a5' : (low ? '#fcd34d' : '#6ee7b7'),
+          stockBg: p.stock === 0 ? 'rgba(248,113,113,.14)' : (low ? 'rgba(251,191,36,.14)' : 'rgba(52,211,153,.14)')
+        };
+      });
+    return {
+      brands,
+      shown,
+      inStockOnly: this.state.inStockOnly,
+      toggleStock: () => this.setState({ inStockOnly: !this.state.inStockOnly }),
+      countLabel: shown.length + (shown.length === 1 ? ' result' : ' results')
+    };
+  }
+}
+</script>
+</body>
+</html>

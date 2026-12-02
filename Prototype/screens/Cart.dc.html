@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Skyline PC Supply - Shopping Cart</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#050913}
+a{color:#22d3ee;text-decoration:none}a:hover{color:#67e8f9}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px;box-sizing:border-box}
+.logo{height:46px;width:auto;display:block;mix-blend-mode:screen}
+.nav a{color:#d6deee;font-weight:500;font-size:15px;padding:12px 0}
+.nav a:hover{color:#22d3ee}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:10px;font-weight:600;font-size:15px;box-sizing:border-box;border:1.5px solid transparent;font-family:inherit;cursor:pointer}
+.btn-p{background:#1667d9;color:#ffffff}.btn-p:hover{background:#1259bd;color:#ffffff}
+.btn-o{border-color:#22d3ee;color:#eef3fc;background:transparent}.btn-o:hover{background:rgba(34,211,238,.12);color:#ffffff}
+.qty{width:40px;height:40px;border:0;background:transparent;color:#eef3fc;font-size:18px;cursor:pointer}
+.qty:hover{background:rgba(30,136,255,.15)}
+.rm{background:none;border:0;color:#a3b3cc;font:inherit;font-size:14px;cursor:pointer;padding:10px 6px}
+.rm:hover{color:#fca5a5}
+.sum{display:flex;justify-content:space-between;gap:12px;font-size:15px;padding:7px 0}
+.step{display:flex;align-items:center;gap:8px;color:#a3b3cc;font-size:14px;font-weight:500}
+.dot{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;border:1px solid #2a4f8a;font-size:12px;font-weight:700}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #050913; color: #eef3fc; font-family: Inter, system-ui, sans-serif">
+
+<header style="background: #060b17; border-bottom: 1px solid #1c2d4f">
+<div class="wrap" style="display: flex; align-items: center; gap: 32px; flex-wrap: wrap; min-height: 76px">
+<a href="Main.dc.html" aria-label="Skyline PC Supply home"><img class="logo" src="images/logo.png" alt="Skyline PC Supply"></a>
+<nav class="nav" aria-label="Main" style="display: flex; gap: 28px; flex-wrap: wrap; flex: 1 1 auto">
+<a href="Main.dc.html">Home</a>
+<a href="Catalog.dc.html">Shop</a>
+<a href="Builder.dc.html">PC Builder</a>
+<a href="Main.dc.html#contact">Contact</a>
+</nav>
+<div style="display: flex; align-items: center; gap: 16px">
+<a href="Login.dc.html" style="color: #d6deee; font-weight: 500; font-size: 15px; padding: 12px 4px">Sign in</a>
+<a href="Cart.dc.html" class="btn btn-o" aria-label="Cart" style="min-height: 44px; padding: 0 14px; background: rgba(34,211,238,.12)">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"></circle><circle cx="18" cy="20" r="1.4"></circle><path d="M2.5 3h2.6l2.4 11.2a1.6 1.6 0 0 0 1.6 1.3h8.6a1.6 1.6 0 0 0 1.5-1.2L21 7H6.1"></path></svg>
+<span>Cart</span>
+<span style="background: #22d3ee; color: #04111c; border-radius: 10px; font-size: 12px; font-weight: 700; padding: 1px 7px">{{count}}</span>
+</a>
+</div>
+</div>
+</header>
+
+<main class="wrap" style="padding-top: 40px; padding-bottom: 72px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; margin-bottom: 32px">
+<h1 style="margin: 0; font-family: 'Exo 2', Inter, sans-serif; font-size: 40px">Your Cart</h1>
+<ol aria-label="Checkout progress" style="display: flex; gap: 18px; list-style: none; margin: 0; padding: 0; flex-wrap: wrap">
+<li class="step" aria-current="step" style="color: #eef3fc"><span class="dot" style="background: #1667d9; border-color: #1667d9; color: #ffffff">1</span>Cart</li>
+<li class="step"><span class="dot">2</span>Details</li>
+<li class="step"><span class="dot">3</span>Payment</li>
+<li class="step"><span class="dot">4</span>Confirm</li>
+</ol>
+</div>
+
+<sc-if value="{{empty}}" hint-placeholder-val="{{ false }}">
+<div style="text-align: center; padding: 72px 24px; background: #0b1529; border: 1px solid #1c2d4f; border-radius: 16px; display: flex; flex-direction: column; align-items: center; gap: 12px">
+<h2 style="margin: 0; font-family: 'Exo 2', Inter, sans-serif; font-size: 28px">Your cart is empty</h2>
+<p style="margin: 0 0 12px; color: #a3b3cc">Find the parts for your next build and they'll show up here.</p>
+<a href="Catalog.dc.html" class="btn btn-p">Shop Products</a>
+</div>
+</sc-if>
+
+<sc-if value="{{hasItems}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+<section aria-label="Cart items" style="flex: 999 1 560px; min-width: 0; background: #0b1529; border: 1px solid #1c2d4f; border-radius: 16px; padding: 8px 24px 24px; box-sizing: border-box">
+<sc-for list="{{items}}" as="it" hint-placeholder-count="3">
+<div style="display: flex; align-items: center; gap: 18px; padding: 20px 0; border-bottom: 1px solid #1c2d4f; flex-wrap: wrap">
+<a href="Product.dc.html" style="width: 104px; height: 84px; background: #050913; border: 1px solid #1c2d4f; border-radius: 10px; display: grid; place-items: center; flex-shrink: 0"><img src="{{it.img}}" alt="{{it.name}}" style="width: 92px; height: 72px; object-fit: contain"></a>
+<div style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 4px">
+<a href="Product.dc.html" style="color: #eef3fc; font-weight: 600; font-size: 17px">{{it.name}}</a>
+<span style="color: #a3b3cc; font-size: 14px">{{it.meta}} · {{it.each}} each</span>
+<div style="display: flex; align-items: center; gap: 10px; margin-top: 8px">
+<div role="group" aria-label="Quantity for {{it.name}}" style="display: inline-flex; align-items: center; border: 1px solid #2a4f8a; border-radius: 10px; overflow: hidden">
+<button class="qty" type="button" aria-label="Decrease quantity of {{it.name}}" onClick="{{it.dec}}">−</button>
+<span style="min-width: 34px; text-align: center; font-weight: 600">{{it.qty}}</span>
+<button class="qty" type="button" aria-label="Increase quantity of {{it.name}}" onClick="{{it.inc}}">+</button>
+</div>
+<button class="rm" type="button" onClick="{{it.remove}}">Remove</button>
+</div>
+</div>
+<span style="font-family: 'Exo 2', Inter, sans-serif; font-size: 22px; font-weight: 700">{{it.line}}</span>
+</div>
+</sc-for>
+<div style="margin-top: 20px; padding: 14px 18px; border-radius: 12px; border: 1px solid {{bannerBorder}}; background: {{bannerBg}}">
+<strong style="color: {{bannerColor}}">{{bannerTitle}}</strong>
+<p style="margin: 4px 0 0; color: #a3b3cc; font-size: 14px">Bundle discounts apply when you buy 3 or more parts together.</p>
+</div>
+<a href="Catalog.dc.html" style="display: inline-block; margin-top: 20px; font-weight: 600; font-size: 15px; padding: 8px 0">‹ Continue shopping</a>
+</section>
+
+<aside aria-label="Order summary" style="flex: 1 1 320px; background: #0b1529; border: 1px solid #1c2d4f; border-radius: 16px; padding: 24px; box-sizing: border-box">
+<h2 style="margin: 0 0 14px; font-size: 20px">Order Summary</h2>
+<div class="sum"><span style="color: #a3b3cc">Subtotal</span><span style="font-weight: 600">{{subtotal}}</span></div>
+<sc-if value="{{hasDiscount}}" hint-placeholder-val="{{ true }}">
+<div class="sum"><span style="color: #a3b3cc">Bundle discount (10%)</span><span style="font-weight: 600; color: #6ee7b7">−{{discount}}</span></div>
+</sc-if>
+<div class="sum"><span style="color: #a3b3cc">Shipping</span><span style="font-weight: 600">{{shipping}}</span></div>
+<div class="sum"><span style="color: #a3b3cc">Est. delivery</span><span style="font-weight: 600">Dec 3 – Dec 5</span></div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid #1c2d4f; margin-top: 12px; padding-top: 16px">
+<span style="font-size: 17px; font-weight: 600">Total</span>
+<span style="font-family: 'Exo 2', Inter, sans-serif; font-size: 32px; font-weight: 700; color: #22d3ee">{{total}}</span>
+</div>
+<a href="Checkout.dc.html" class="btn btn-p" style="width: 100%; margin-top: 22px">Proceed to Checkout</a>
+<p style="margin: 14px 0 0; color: #a3b3cc; font-size: 13px; text-align: center">Secure, encrypted checkout. Sign in or check out as a guest.</p>
+</aside>
+</div>
+</sc-if>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { items: [
+      { id: 'gpu', name: 'ASUS TUF RTX 4070 Super', meta: 'SKY-GPU-0142', price: 599.99, qty: 1, img: 'images/gpu.png' },
+      { id: 'cpu', name: 'AMD Ryzen 7 7800X3D', meta: 'SKY-CPU-0031', price: 449.00, qty: 1, img: 'images/cpu.png' },
+      { id: 'ram', name: 'Corsair Vengeance 32 GB DDR5', meta: 'SKY-RAM-0087', price: 119.99, qty: 1, img: 'images/ram.png' }
+    ] };
+  }
+  renderVals() {
+    const fmt = (c) => '$' + (c / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const all = this.state.items;
+    const setQty = (id, q) => this.setState({ items: all.map((x) => (x.id === id ? { ...x, qty: q } : x)).filter((x) => x.qty > 0) });
+    const items = all.map((x) => ({
+      ...x,
+      each: fmt(Math.round(x.price * 100)),
+      line: fmt(Math.round(x.price * 100) * x.qty),
+      inc: () => setQty(x.id, Math.min(10, x.qty + 1)),
+      dec: () => setQty(x.id, x.qty - 1),
+      remove: () => setQty(x.id, 0)
+    }));
+    const count = all.reduce((n, x) => n + x.qty, 0);
+    const sub = all.reduce((n, x) => n + Math.round(x.price * 100) * x.qty, 0);
+    const bundle = count >= 3;
+    const disc = bundle ? Math.round(sub * 0.1) : 0;
+    const after = sub - disc;
+    const ship = after >= 9900 || after === 0 ? 0 : 999;
+    const need = 3 - count;
+    return {
+      items,
+      count,
+      empty: count === 0,
+      hasItems: count > 0,
+      subtotal: fmt(sub),
+      hasDiscount: bundle,
+      discount: fmt(disc),
+      shipping: ship === 0 ? 'Free' : fmt(ship),
+      total: fmt(after + ship),
+      bannerTitle: bundle ? 'Bundle discount applied: 10% off' : 'Add ' + need + ' more part' + (need === 1 ? '' : 's') + ' to save 10%',
+      bannerColor: bundle ? '#6ee7b7' : '#fcd34d',
+      bannerBorder: bundle ? 'rgba(52,211,153,.4)' : 'rgba(251,191,36,.4)',
+      bannerBg: bundle ? 'rgba(52,211,153,.08)' : 'rgba(251,191,36,.08)'
+    };
+  }
+}
+</script>
+</body>
+</html>

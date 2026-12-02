@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Skyline PC Supply - Checkout</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#050913}
+a{color:#22d3ee;text-decoration:none}a:hover{color:#67e8f9}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px;box-sizing:border-box}
+.logo{height:46px;width:auto;display:block;mix-blend-mode:screen}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:10px;font-weight:600;font-size:15px;box-sizing:border-box;border:1.5px solid transparent;font-family:inherit;cursor:pointer}
+.btn-p{background:#1667d9;color:#ffffff}.btn-p:hover{background:#1259bd;color:#ffffff}
+.fld{display:flex;flex-direction:column;gap:6px;font-size:14px;color:#a3b3cc;font-weight:500}
+.fld input,.fld select{min-height:46px;background:#050913;color:#eef3fc;border:1px solid #2a3f66;border-radius:10px;padding:0 14px;font:inherit;font-size:15px;box-sizing:border-box;width:100%}
+.fld input:focus,.fld select:focus{outline:2px solid #22d3ee;outline-offset:1px}
+.panel{background:#0b1529;border:1px solid #1c2d4f;border-radius:16px;padding:24px;box-sizing:border-box}
+.seg{flex:1 1 180px;min-height:48px;border-radius:10px;font:inherit;font-weight:600;font-size:15px;cursor:pointer}
+.opt{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:12px;cursor:pointer;font-size:15px}
+.opt input{width:18px;height:18px;accent-color:#1667d9;margin:0}
+.sum{display:flex;justify-content:space-between;gap:12px;font-size:15px;padding:7px 0}
+.step{display:flex;align-items:center;gap:8px;color:#a3b3cc;font-size:14px;font-weight:500}
+.dot{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;border:1px solid #2a4f8a;font-size:12px;font-weight:700}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #050913; color: #eef3fc; font-family: Inter, system-ui, sans-serif">
+
+<header style="background: #060b17; border-bottom: 1px solid #1c2d4f">
+<div class="wrap" style="display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; min-height: 76px">
+<a href="Main.dc.html" aria-label="Skyline PC Supply home"><img class="logo" src="images/logo.png" alt="Skyline PC Supply"></a>
+<span style="display: flex; align-items: center; gap: 8px; color: #a3b3cc; font-size: 14px">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2"></rect><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"></path></svg>
+Secure checkout</span>
+<a href="Cart.dc.html" style="font-weight: 600; font-size: 15px; padding: 10px 0">‹ Back to cart</a>
+</div>
+</header>
+
+<main class="wrap" style="padding-top: 40px; padding-bottom: 72px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; margin-bottom: 32px">
+<h1 style="margin: 0; font-family: 'Exo 2', Inter, sans-serif; font-size: 40px">Checkout</h1>
+<ol aria-label="Checkout progress" style="display: flex; gap: 18px; list-style: none; margin: 0; padding: 0; flex-wrap: wrap">
+<li class="step"><span class="dot" style="background: #0f2747">✓</span>Cart</li>
+<li class="step" aria-current="step" style="color: #eef3fc"><span class="dot" style="background: #1667d9; border-color: #1667d9; color: #ffffff">2</span>Details</li>
+<li class="step" style="color: #eef3fc"><span class="dot" style="background: #1667d9; border-color: #1667d9; color: #ffffff">3</span>Payment</li>
+<li class="step"><span class="dot">4</span>Confirm</li>
+</ol>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+
+<section class="panel" aria-labelledby="acct">
+<h2 id="acct" style="margin: 0 0 14px; font-size: 20px">1. Account</h2>
+<div style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px">
+<button type="button" class="seg" style="{{guestStyle}}" onClick="{{pickGuest}}" aria-pressed="{{isGuest}}">Continue as guest</button>
+<button type="button" class="seg" style="{{memberStyle}}" onClick="{{pickMember}}" aria-pressed="{{isMember}}">Sign in</button>
+</div>
+<sc-if value="{{isGuest}}" hint-placeholder-val="{{ true }}">
+<label class="fld">Email for your receipt<input type="email" value="alex.rivera@example.com"></label>
+</sc-if>
+<sc-if value="{{isMember}}" hint-placeholder-val="{{ false }}">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px">
+<label class="fld">Email<input type="email" value="alex.rivera@example.com"></label>
+<label class="fld">Password<input type="password" value="password1"></label>
+</div>
+<p style="margin: 10px 0 0; font-size: 14px; color: #a3b3cc">New here? <a href="Login.dc.html">Create an account</a></p>
+</sc-if>
+</section>
+
+<section class="panel" aria-labelledby="ship">
+<h2 id="ship" style="margin: 0 0 14px; font-size: 20px">2. Shipping address</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px">
+<label class="fld">First name<input value="Alex"></label>
+<label class="fld">Last name<input value="Rivera"></label>
+<label class="fld" style="grid-column: 1 / -1">Street address<input value="1204 Skyline Ave, Apt 3"></label>
+<label class="fld">City<input value="Springfield"></label>
+<label class="fld">State<select><option>Illinois</option><option>Ohio</option><option>Texas</option></select></label>
+<label class="fld">ZIP code<input value="62704"></label>
+<label class="fld">Phone<input value="(555) 555-0199"></label>
+</div>
+<fieldset style="border: 0; padding: 0; margin: 18px 0 0; display: flex; flex-direction: column; gap: 10px">
+<legend style="padding: 0; margin-bottom: 10px; font-size: 15px; font-weight: 600">Delivery</legend>
+<label class="opt" style="border: 1px solid {{stdBorder}}; background: {{stdBg}}"><input type="radio" name="ship" checked="{{isStd}}" onChange="{{pickStd}}"><span style="flex: 1">Standard · arrives Dec 3 – Dec 5</span><strong>Free</strong></label>
+<label class="opt" style="border: 1px solid {{expBorder}}; background: {{expBg}}"><input type="radio" name="ship" checked="{{isExp}}" onChange="{{pickExp}}"><span style="flex: 1">Express · arrives Dec 2</span><strong>$14.99</strong></label>
+</fieldset>
+</section>
+
+<section class="panel" aria-labelledby="pay">
+<h2 id="pay" style="margin: 0 0 6px; font-size: 20px">3. Payment</h2>
+<p style="margin: 0 0 14px; color: #a3b3cc; font-size: 14px">Card details are sent encrypted to our payment processor and are never stored by Skyline.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px">
+<label class="fld" style="grid-column: 1 / -1">Name on card<input value="Alex Rivera"></label>
+<label class="fld" style="grid-column: 1 / -1">Card number<input value="4242 4242 4242 4242" inputmode="numeric"></label>
+<label class="fld">Expiry<input value="08 / 28"></label>
+<label class="fld">CVC<input value="123" inputmode="numeric"></label>
+</div>
+</section>
+</div>
+
+<aside aria-label="Order summary" class="panel" style="flex: 1 1 320px">
+<h2 style="margin: 0 0 14px; font-size: 20px">Order Summary</h2>
+<sc-for list="{{lines}}" as="l" hint-placeholder-count="3">
+<div style="display: flex; align-items: center; gap: 12px; padding: 8px 0">
+<span style="width: 56px; height: 46px; background: #050913; border: 1px solid #1c2d4f; border-radius: 8px; display: grid; place-items: center"><img src="{{l.img}}" alt="" style="width: 48px; height: 38px; object-fit: contain"></span>
+<span style="flex: 1; font-size: 14px">{{l.name}}</span>
+<span style="font-size: 14px; font-weight: 600">{{l.price}}</span>
+</div>
+</sc-for>
+<div style="border-top: 1px solid #1c2d4f; margin-top: 10px; padding-top: 10px">
+<div class="sum"><span style="color: #a3b3cc">Subtotal</span><span style="font-weight: 600">$1,168.98</span></div>
+<div class="sum"><span style="color: #a3b3cc">Bundle discount (10%)</span><span style="font-weight: 600; color: #6ee7b7">−$116.90</span></div>
+<div class="sum"><span style="color: #a3b3cc">Shipping</span><span style="font-weight: 600">{{shipping}}</span></div>
+</div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid #1c2d4f; margin-top: 10px; padding-top: 14px">
+<span style="font-size: 17px; font-weight: 600">Total</span>
+<span style="font-family: 'Exo 2', Inter, sans-serif; font-size: 32px; font-weight: 700; color: #22d3ee">{{total}}</span>
+</div>
+<a href="Confirmation.dc.html" class="btn btn-p" style="width: 100%; margin-top: 22px">Place Order</a>
+<p style="margin: 14px 0 0; color: #a3b3cc; font-size: 13px; text-align: center">By placing your order you agree to our terms of sale.</p>
+</aside>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1240}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { guest: true, express: false };
+  }
+  renderVals() {
+    const on = 'background: #0f2747; color: #eef3fc; border: 1.5px solid #22d3ee';
+    const off = 'background: transparent; color: #c9d5ea; border: 1.5px solid #2a3f66';
+    const g = this.state.guest;
+    const exp = this.state.express;
+    const selB = '#22d3ee', selBg = 'rgba(34,211,238,.08)', nB = '#2a3f66', nBg = 'transparent';
+    return {
+      isGuest: g,
+      isMember: !g,
+      guestStyle: g ? on : off,
+      memberStyle: g ? off : on,
+      pickGuest: () => this.setState({ guest: true }),
+      pickMember: () => this.setState({ guest: false }),
+      isStd: !exp,
+      isExp: exp,
+      pickStd: () => this.setState({ express: false }),
+      pickExp: () => this.setState({ express: true }),
+      stdBorder: exp ? nB : selB, stdBg: exp ? nBg : selBg,
+      expBorder: exp ? selB : nB, expBg: exp ? selBg : nBg,
+      shipping: exp ? '$14.99' : 'Free',
+      total: exp ? '$1,067.07' : '$1,052.08',
+      lines: [
+        { name: 'ASUS TUF RTX 4070 Super', price: '$599.99', img: 'images/gpu.png' },
+        { name: 'AMD Ryzen 7 7800X3D', price: '$449.00', img: 'images/cpu.png' },
+        { name: 'Corsair Vengeance 32 GB DDR5', price: '$119.99', img: 'images/ram.png' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Skyline PC Supply - Admin Dashboard</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#050913}
+a{color:#22d3ee;text-decoration:none}a:hover{color:#67e8f9}
+.logo{height:40px;width:auto;display:block;mix-blend-mode:screen}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:10px;font-weight:600;font-size:15px;box-sizing:border-box;border:1.5px solid transparent;font-family:inherit;cursor:pointer}
+.btn-p{background:#1667d9;color:#ffffff}.btn-p:hover{background:#1259bd;color:#ffffff}
+.side a{display:flex;align-items:center;gap:10px;min-height:42px;padding:0 12px;border-radius:10px;color:#c9d5ea;font-size:15px;font-weight:500}
+.side a:hover{background:#0f1c36;color:#eef3fc}
+.panel{background:#0b1529;border:1px solid #1c2d4f;border-radius:16px;padding:22px;box-sizing:border-box}
+.tr{display:grid;grid-template-columns:140px minmax(220px,1fr) 110px 110px 70px 70px}
+.th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#a3b3cc;font-weight:700;text-align:left;padding:10px 12px;border-bottom:1px solid #1c2d4f;white-space:nowrap}
+.td{padding:12px;border-bottom:1px solid #16243f;font-size:14px;white-space:nowrap}
+.sw{width:48px;height:28px;border-radius:14px;border:0;cursor:pointer;position:relative;flex-shrink:0}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #050913; color: #eef3fc; font-family: Inter, system-ui, sans-serif">
+
+<header style="background: #060b17; border-bottom: 1px solid #1c2d4f">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; min-height: 68px; padding: 0 24px">
+<div style="display: flex; align-items: center; gap: 14px">
+<a href="Admin.dc.html" aria-label="Admin dashboard home"><img class="logo" src="images/logo.png" alt="Skyline PC Supply"></a>
+<span style="font-family: 'Exo 2', Inter, sans-serif; font-size: 20px; font-weight: 700">Admin</span>
+</div>
+<div style="display: flex; align-items: center; gap: 18px; font-size: 14px">
+<span style="color: #a3b3cc">Signed in as <strong style="color: #eef3fc">admin@skylinepcsupply.com</strong></span>
+<a href="Login.dc.html" style="padding: 10px 0; font-weight: 600">Sign out</a>
+</div>
+</div>
+</header>
+
+<div style="display: flex; flex-wrap: wrap; gap: 24px; padding: 24px; box-sizing: border-box; max-width: 1440px; margin: 0 auto">
+<nav class="side" aria-label="Admin" style="flex: 1 1 200px; max-width: 240px; display: flex; flex-direction: column; gap: 4px">
+<a href="Admin.dc.html" style="background: #0f2747; color: #eef3fc">Dashboard</a>
+<a href="Admin.dc.html">Products</a>
+<a href="Admin.dc.html">Orders</a>
+<a href="Admin.dc.html">Inventory</a>
+<a href="Admin.dc.html#discounts">Bundle discounts</a>
+<a href="Admin.dc.html">Support messages</a>
+<span style="height: 1px; background: #1c2d4f; margin: 10px 0"></span>
+<a href="Main.dc.html">View store ↗</a>
+</nav>
+
+<main style="flex: 999 1 640px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap">
+<h1 style="margin: 0; font-family: 'Exo 2', Inter, sans-serif; font-size: 34px">Dashboard</h1>
+<a href="ProductEdit.dc.html" class="btn btn-p">+ Add Product</a>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px">
+<sc-for list="{{stats}}" as="s" hint-placeholder-count="4">
+<div class="panel" style="padding: 18px">
+<p style="margin: 0; color: #a3b3cc; font-size: 14px">{{s.label}}</p>
+<p style="margin: 6px 0 0; font-family: 'Exo 2', Inter, sans-serif; font-size: 30px; font-weight: 700; color: {{s.color}}">{{s.value}}</p>
+</div>
+</sc-for>
+</div>
+
+<section class="panel" aria-labelledby="prodh">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 14px">
+<h2 id="prodh" style="margin: 0; font-size: 20px">Products</h2>
+<label style="display: flex; align-items: center; gap: 8px; min-width: 260px; flex: 0 1 340px">
+<span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Search products</span>
+<input placeholder="Search by name or ID…" value="{{query}}" onInput="{{search}}" style="width: 100%; min-height: 42px; background: #050913; color: #eef3fc; border: 1px solid #2a3f66; border-radius: 10px; padding: 0 14px; font: inherit; font-size: 14px; box-sizing: border-box">
+</label>
+</div>
+<div style="overflow-x: auto">
+<div role="table" aria-label="Products" style="min-width: 720px">
+<div role="row" class="tr">
+<span role="columnheader" class="th">ID</span><span role="columnheader" class="th">Product</span><span role="columnheader" class="th">Brand</span><span role="columnheader" class="th">Price</span><span role="columnheader" class="th">Stock</span><span role="columnheader" class="th" aria-label="Actions"></span>
+</div>
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="6">
+<div role="row" class="tr">
+<span role="cell" class="td" style="color: #22d3ee; font-family: Consolas, monospace">{{r.id}}</span>
+<span role="cell" class="td" style="font-weight: 500">{{r.name}}</span>
+<span role="cell" class="td" style="color: #c9d5ea">{{r.brand}}</span>
+<span role="cell" class="td">{{r.price}}</span>
+<span role="cell" class="td" style="font-weight: 700; color: {{r.stockColor}}">{{r.stockLabel}}</span>
+<span role="cell" class="td" style="text-align: right"><a href="ProductEdit.dc.html" style="font-weight: 600; padding: 8px 6px">Edit</a></span>
+</div>
+</sc-for>
+</div>
+</div>
+<sc-if value="{{noRows}}" hint-placeholder-val="{{ false }}">
+<p style="margin: 16px 0 0; color: #a3b3cc; font-size: 14px">No products match “{{query}}”.</p>
+</sc-if>
+</section>
+
+<div style="display: flex; flex-wrap: wrap; gap: 24px">
+<section id="discounts" class="panel" aria-labelledby="disch" style="flex: 1 1 380px">
+<h2 id="disch" style="margin: 0 0 4px; font-size: 20px">Bundle discounts</h2>
+<p style="margin: 0 0 14px; color: #a3b3cc; font-size: 14px">Applied automatically in the cart and PC Builder.</p>
+<sc-for list="{{rules}}" as="d" hint-placeholder-count="2">
+<div style="display: flex; align-items: center; gap: 14px; padding: 12px 0; border-top: 1px solid #16243f">
+<div style="flex: 1">
+<p style="margin: 0; font-weight: 600; font-size: 15px">{{d.name}}</p>
+<p style="margin: 2px 0 0; color: #a3b3cc; font-size: 13px">{{d.pct}} off · {{d.stateLabel}}</p>
+</div>
+<button type="button" class="sw" role="switch" aria-checked="{{d.on}}" aria-label="{{d.name}}" onClick="{{d.toggle}}" style="background: {{d.track}}"><span style="position: absolute; top: 4px; left: {{d.knob}}; width: 20px; height: 20px; border-radius: 50%; background: #ffffff"></span></button>
+</div>
+</sc-for>
+</section>
+
+<section class="panel" aria-labelledby="lowh" style="flex: 1 1 380px">
+<h2 id="lowh" style="margin: 0 0 14px; font-size: 20px">Needs attention</h2>
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; font-size: 14px">
+<li style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 12px; border-radius: 10px; background: rgba(248,113,113,.08)"><span>Logitech G Pro X Superlight is out of stock</span><a href="ProductEdit.dc.html" style="font-weight: 600">Restock</a></li>
+<li style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 12px; border-radius: 10px; background: rgba(251,191,36,.08)"><span>Sapphire Pulse RX 7800 XT: 3 left</span><a href="ProductEdit.dc.html" style="font-weight: 600">Restock</a></li>
+<li style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 12px; border-radius: 10px; background: #0f1c36"><span>2 new support messages</span><a href="Admin.dc.html" style="font-weight: 600">Open</a></li>
+</ul>
+</section>
+</div>
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1140}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { query: '', rules: { r3: true, build: true } };
+  }
+  renderVals() {
+    const all = [
+      { id: 'SKY-GPU-0142', name: 'ASUS TUF RTX 4070 Super', brand: 'ASUS', price: '$599.99', stock: 14 },
+      { id: 'SKY-GPU-0156', name: 'Sapphire Pulse RX 7800 XT', brand: 'Sapphire', price: '$499.99', stock: 3 },
+      { id: 'SKY-CPU-0031', name: 'AMD Ryzen 7 7800X3D', brand: 'AMD', price: '$449.00', stock: 21 },
+      { id: 'SKY-RAM-0087', name: 'Corsair Vengeance 32 GB DDR5', brand: 'Corsair', price: '$119.99', stock: 40 },
+      { id: 'SKY-PER-0210', name: 'Logitech G Pro X Superlight', brand: 'Logitech', price: '$159.99', stock: 0 },
+      { id: 'SKY-LAP-0018', name: 'ASUS ROG Zephyrus G14', brand: 'ASUS', price: '$1,499.99', stock: 6 }
+    ];
+    const q = this.state.query.trim().toLowerCase();
+    const rows = all
+      .filter((p) => !q || p.name.toLowerCase().includes(q) || p.id.toLowerCase().includes(q) || p.brand.toLowerCase().includes(q))
+      .map((p) => ({
+        ...p,
+        stockLabel: p.stock === 0 ? 'Out' : String(p.stock),
+        stockColor: p.stock === 0 ? '#fca5a5' : (p.stock <= 3 ? '#fcd34d' : '#6ee7b7')
+      }));
+    const r = this.state.rules;
+    const rule = (key, name, pct) => ({
+      name, pct,
+      on: r[key],
+      stateLabel: r[key] ? 'Active' : 'Off',
+      track: r[key] ? '#16a34a' : '#334155',
+      knob: r[key] ? '24px' : '4px',
+      toggle: () => this.setState({ rules: { ...r, [key]: !r[key] } })
+    });
+    return {
+      query: this.state.query,
+      search: (e) => this.setState({ query: e.target.value }),
+      rows,
+      noRows: rows.length === 0,
+      stats: [
+        { label: 'Orders today', value: '18', color: '#eef3fc' },
+        { label: 'Revenue today', value: '$9,412', color: '#22d3ee' },
+        { label: 'Low or out of stock', value: '2', color: '#fcd34d' },
+        { label: 'Open support messages', value: '2', color: '#eef3fc' }
+      ],
+      rules: [rule('r3', '3 or more parts in one order', '10%'), rule('build', 'Complete PC Builder build', '12%')]
+    };
+  }
+}
+</script>
+</body>
+</html>
